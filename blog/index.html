@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <title>Suryababu | Thoughts, days and quiet stories</title>
+  <meta name="description" content="A personal blog by Suryababu: thoughts, everyday life and short, calm love stories.">
+
+  <script>
+    /* set theme before first paint to avoid a flash */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Suryababu, home">
+        <svg viewBox="270 225 440 530" aria-hidden="true">
+          <!-- four-leaf clover: 8 rounded lobes with thin seams, curved stem -->
+          <defs>
+            <g id="clover-half">
+              <path d="M490 440 L348 298 C348 260 380 235 415 235 C455 235 480 262 484 300 C486 340 486 400 486 436 Z"/>
+              <path d="M490 440 L348 298 C348 260 380 235 415 235 C455 235 480 262 484 300 C486 340 486 400 486 436 Z" transform="matrix(0 1 1 0 50 -50)"/>
+            </g>
+          </defs>
+          <path class="clover-stem" d="M490 578 C497 612 512 645 557 733 L535 747 C495 700 480 650 482 612 Z"/>
+          <g class="clover">
+            <use href="#clover-half"/>
+            <use href="#clover-half" transform="translate(980 0) scale(-1 1)"/>
+            <use href="#clover-half" transform="translate(0 880) scale(1 -1)"/>
+            <use href="#clover-half" transform="translate(980 880) scale(-1 -1)"/>
+          </g>
+        </svg>
+        Suryababu
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Main" id="site-nav">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="writings.html">Writings</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Hi, I'm Suryababu. Meet me, myself and I</h1>
+        <p class="lede">Technophile, autodidact, solivagant, and introspective.</p>
+        <a class="btn" href="writings.html">Read the latest</a>
+      </div>
+
+      <!-- Lake scene (inline SVG so it uses the palette variables) -->
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- lily pad: ellipse with a notch -->
+            <g id="lily"><path d="M0 0 L50 -7 A56 16 0 1 0 50 7 Z"/></g>
+          </defs>
+
+          <!-- water bands -->
+          <path class="sea-back" d="M0 150 Q150 130 300 150 T600 150 T900 150 T1200 150 V300 H0Z"/>
+          <path class="sea-mid"  d="M0 190 Q200 170 400 190 T800 190 T1200 190 V300 H0Z"/>
+
+          <!-- reeds, left -->
+          <g class="reed">
+            <path d="M70 300 C70 220 58 170 44 120"/>
+            <path d="M96 300 C94 230 100 180 112 140"/>
+            <path d="M120 300 C122 250 134 215 150 190"/>
+          </g>
+          <ellipse class="reed-top" cx="44" cy="112" rx="5" ry="16" transform="rotate(-12 44 112)"/>
+          <ellipse class="reed-top" cx="113" cy="132" rx="5" ry="15" transform="rotate(10 113 132)"/>
+
+          <!-- reeds, right -->
+          <g class="reed">
+            <path d="M1130 300 C1130 225 1142 175 1156 125"/>
+            <path d="M1104 300 C1106 240 1098 195 1086 158"/>
+          </g>
+          <ellipse class="reed-top" cx="1156" cy="117" rx="5" ry="16" transform="rotate(12 1156 117)"/>
+
+          <!-- ripples around the frog -->
+          <ellipse class="ripple"    cx="360" cy="222" rx="90" ry="14"/>
+          <ellipse class="ripple r2" cx="360" cy="222" rx="90" ry="14"/>
+
+          <!-- lily pads -->
+          <g class="bob b2"><use href="#lily" class="pad-lite" transform="translate(190 236) scale(1.1)"/></g>
+          <g class="bob b3"><use href="#lily" class="pad" transform="translate(560 252) scale(1.3)"/></g>
+          <g class="bob"><use href="#lily" class="pad" transform="translate(920 244) scale(1.15)"/></g>
+          <g class="bob b2"><use href="#lily" class="pad-lite" transform="translate(1030 262)"/></g>
+
+          <!-- frog on a pad -->
+          <g class="bob">
+            <use href="#lily" class="pad" transform="translate(360 226) scale(1.2)"/>
+            <g transform="translate(350 220)">
+              <ellipse class="frog" cx="-16" cy="-2" rx="10" ry="5" transform="rotate(-20 -16 -2)"/>
+              <ellipse class="frog" cx="16" cy="-2" rx="10" ry="5" transform="rotate(20 16 -2)"/>
+              <ellipse class="frog" cx="0" cy="-12" rx="21" ry="14"/>
+              <ellipse class="frog" cx="0" cy="-26" rx="16" ry="11"/>
+              <circle class="frog" cx="-9" cy="-35" r="6"/>
+              <circle class="frog" cx="9" cy="-35" r="6"/>
+              <circle class="frog-eye" cx="-9" cy="-35" r="3.4"/>
+              <circle class="frog-eye" cx="9" cy="-35" r="3.4"/>
+              <circle class="frog-pupil" cx="-9" cy="-35" r="1.7"/>
+              <circle class="frog-pupil" cx="9" cy="-35" r="1.7"/>
+              <path class="frog-line" d="M-8 -24 Q0 -19 8 -24"/>
+            </g>
+          </g>
+
+          <!-- lotus -->
+          <g class="bob b3">
+            <use href="#lily" class="pad" transform="translate(760 238) scale(1.25)"/>
+            <g transform="translate(760 232)">
+              <path class="petal" d="M0 0 C-16 -18 -18 -38 -34 -52 C-12 -50 2 -26 0 0Z"/>
+              <path class="petal" d="M0 0 C16 -18 18 -38 34 -52 C12 -50 -2 -26 0 0Z"/>
+              <path class="petal-in" d="M0 0 C-12 -22 -12 -44 -18 -62 C-2 -52 4 -28 0 0Z"/>
+              <path class="petal-in" d="M0 0 C12 -22 12 -44 18 -62 C2 -52 -4 -28 0 0Z"/>
+              <path class="petal" d="M0 0 C-10 -22 -8 -48 0 -70 C8 -48 10 -22 0 0Z"/>
+            </g>
+          </g>
+
+          <!-- front water blends into the next section -->
+          <path class="sea-front" d="M0 272 Q180 258 360 272 T720 272 T1080 272 T1440 272 V300 H0Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Latest writings (sample entries: replace with real posts) -->
+    <section class="section alt" id="latest">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Latest writing</h2>
+          <a href="writings.html">See all writings</a>
+        </div>
+
+        <ul class="entries" id="latest-posts" data-posts data-limit="3">
+          <li class="entry">
+            <div class="meta"><time datetime="2026-12-10">10 Dec 2026</time><span class="tag">Thoughts</span><span>4 min read</span></div>
+            <h3><a href="posts/slowing-down.html">On learning to slow down</a></h3>
+            <p>Some days the best thing I can do is walk a little slower and notice what is already around me.</p>
+          </li>
+          <li class="entry">
+            <div class="meta"><time datetime="2026-12-03">3 Dec 2026</time><span class="tag">Life</span><span>3 min read</span></div>
+            <h3><a href="posts/morning-window.html">A small morning by the window</a></h3>
+            <p>Tea, grey light and the sound of the street waking up. A short note on ordinary mornings.</p>
+          </li>
+          <li class="entry">
+            <div class="meta"><time datetime="2026-11-24">24 Nov 2026</time><span class="tag">Story</span><span>6 min read</span></div>
+            <h3><a href="posts/lake-at-dusk.html">The lake at dusk</a></h3>
+            <p>Two people, one bench and a conversation that never quite needed to end.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- About teaser -->
+    <section class="section">
+      <div class="wrap">
+        <div class="about-teaser">
+          <h2>Hello, I'm Suryababu</h2>
+          <p>I write about what I'm thinking, how my days go and, every now and then, a short and gentle love story. Pull up a seat and stay as long as you like.</p>
+          <a href="about.html">More about me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="name">Suryababu</span>
+      <ul class="links">
+        <li><a href="writings.html">Writings</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <span>&copy; 2026 Suryababu</span>
+    </div>
+  </footer>
+
+  <script src="js/posts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

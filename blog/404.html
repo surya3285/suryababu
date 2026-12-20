@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <title>Page not found | Suryababu</title>
+  <meta name="description" content="This page could not be found.">
+
+  <script>
+    /* set theme before first paint to avoid a flash */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Suryababu, home">
+        <svg viewBox="270 225 440 530" aria-hidden="true">
+          <defs>
+            <g id="clover-half">
+              <path d="M490 440 L348 298 C348 260 380 235 415 235 C455 235 480 262 484 300 C486 340 486 400 486 436 Z"/>
+              <path d="M490 440 L348 298 C348 260 380 235 415 235 C455 235 480 262 484 300 C486 340 486 400 486 436 Z" transform="matrix(0 1 1 0 50 -50)"/>
+            </g>
+          </defs>
+          <path class="clover-stem" d="M490 578 C497 612 512 645 557 733 L535 747 C495 700 480 650 482 612 Z"/>
+          <g class="clover">
+            <use href="#clover-half"/>
+            <use href="#clover-half" transform="translate(980 0) scale(-1 1)"/>
+            <use href="#clover-half" transform="translate(0 880) scale(1 -1)"/>
+            <use href="#clover-half" transform="translate(980 880) scale(-1 -1)"/>
+          </g>
+        </svg>
+        Suryababu
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav aria-label="Main" id="site-nav">
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="writings.html">Writings</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>This lily pad is empty.</h1>
+        <p class="lede">The page you're looking for isn't here. It may have moved, or the link may be mistyped.</p>
+        <div class="actions">
+          <a class="btn" href="index.html">Back home</a>
+          <a href="writings.html">Read the writings</a>
+        </div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><g id="lily"><path d="M0 0 L50 -7 A56 16 0 1 0 50 7 Z"/></g></defs>
+          <path class="sea-back" d="M0 130 Q150 110 300 130 T600 130 T900 130 T1200 130 V260 H0Z"/>
+          <!-- the empty pad -->
+          <ellipse class="ripple" cx="500" cy="190" rx="90" ry="14"/>
+          <ellipse class="ripple r2" cx="500" cy="190" rx="90" ry="14"/>
+          <g class="bob"><use href="#lily" class="pad" transform="translate(500 194) scale(1.6)"/></g>
+          <!-- a frog peeking out of the water, off to the side -->
+          <ellipse class="frog" cx="760" cy="176" rx="34" ry="14"/>
+          <circle class="frog" cx="746" cy="164" r="9"/>
+          <circle class="frog" cx="774" cy="164" r="9"/>
+          <circle class="frog-eye" cx="746" cy="164" r="5"/>
+          <circle class="frog-eye" cx="774" cy="164" r="5"/>
+          <circle class="frog-pupil" cx="749" cy="164" r="2.4"/>
+          <circle class="frog-pupil" cx="777" cy="164" r="2.4"/>
+          <path class="sea-mid" d="M0 176 Q200 160 400 176 T800 176 T1200 176 V260 H0Z"/>
+          <path class="sea-front" d="M0 232 Q180 218 360 232 T720 232 T1080 232 T1440 232 V260 H0Z"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span class="name">Suryababu</span>
+      <ul class="links">
+        <li><a href="writings.html">Writings</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <span>&copy; 2026 Suryababu</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
