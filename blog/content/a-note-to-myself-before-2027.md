@@ -2,7 +2,6 @@
 title: A Note to Myself, Before 2027
 date: 2026-12-21
 tag: Life
-draft: true
 ---
 
 I don't know exactly what I'm expecting from 2027. I don't have a perfect plan, a five year roadmap, or even a clear picture of where I'll be by the end of it.
