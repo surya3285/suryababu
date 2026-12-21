@@ -22,7 +22,7 @@ But remember that your job is something you do, not everything you are. There is
 
 Build a career you're proud of, but don't forget to build a life around it.
 
-### 2. Learn to enjoy your own company (where I am already an expert at)
+### 2. Learn to enjoy your own company (I'm already an expert)
 
 Go to that restaurant alone. Watch that movie alone. Take that random weekend trip. Sit at a coffee shop with a book and absolutely no agenda.
 
