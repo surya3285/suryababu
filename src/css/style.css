@@ -411,7 +411,7 @@ a:hover { color: var(--primary); text-decoration-color: var(--primary); }
 }
 .post-body hr::after { content: "\2726"; font-size: 1rem; letter-spacing: 0.5em; }
 
-/* Drop cap for love stories */
+/* Drop cap for stories */
 .is-story .post-body > p:first-of-type::first-letter {
   float: left;
   font-family: var(--font-heading);
