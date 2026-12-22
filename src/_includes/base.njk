@@ -3,10 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <title>Contact | Suryababu</title>
-  <meta name="description" content="Get in touch with Suryababu.">
-
+  <title>{{ pageTitle or title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{{ 'article' if tags and 'posts' in tags else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle or title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {%- if site.ogImage %}
+  <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if site.ogImage else 'summary' }}">
+  {% ld %}
+  {%- endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | url }}">
   <script>
     /* set theme before first paint to avoid a flash */
     (function () {
@@ -18,17 +32,18 @@
       } catch (e) {}
     })();
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="{{ '/fonts/source-sans-3-latin-400-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/lora-latin-600-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
 </head>
-<body>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  {%- if progress %}
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  {%- endif %}
 
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="index.html" aria-label="Suryababu, home">
+      <a class="logo" href="{{ '/' | url }}" aria-label="Suryababu, home">
         <svg viewBox="270 225 440 530" aria-hidden="true">
           <defs>
             <g id="clover-half">
@@ -51,11 +66,9 @@
       </button>
       <nav aria-label="Main" id="site-nav">
         <ul class="nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="writings.html">Writings</a></li>
-          <li><a href="stories.html">Stories</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          {%- for item in site.nav %}
+          <li><a href="{{ item.url | url }}"{% if page.url == item.url or (item.url == '/writings/' and tags and 'posts' in tags) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
           <li>
             <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
               <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -68,47 +81,21 @@
   </header>
 
   <main>
-    <section class="page-head">
-      <div class="wrap">
-        <h1>Say hello</h1>
-        <p class="lede">I read every message, and I reply when I can.</p>
-      </div>
-    </section>
-
-    <section class="section alt">
-      <div class="wrap">
-        <!-- Replace each href and text with your own details -->
-        <ul class="contact-list">
-          <li>
-            <span class="label">Email</span>
-            <a href="mailto:suryababu.m@outlook.com">suryababu.m@outlook.com</a>
-          </li>
-          <li>
-            <span class="label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/suryababu-m" rel="noopener">linkedin.com/in/suryababu-m</a>
-          </li>
-          <li>
-            <span class="label">GitHub</span>
-            <a href="https://github.com/surya3285" rel="noopener">github.com/surya3285</a>
-          </li>
-        </ul>
-      </div>
-    </section>
+{{ content | safe }}
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span class="name">Suryababu</span>
+      <span class="name">{{ site.name }}</span>
       <ul class="links">
-        <li><a href="writings.html">Writings</a></li>
-        <li><a href="stories.html">Stories</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        {%- for item in site.nav %}{% if item.url != '/' %}
+        <li><a href="{{ item.url | url }}">{{ item.label }}</a></li>
+        {%- endif %}{% endfor %}
       </ul>
-      <span>&copy; 2026 Suryababu</span>
+      <span>&copy; {{ site.year }} {{ site.name }}</span>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="{{ '/js/main.js' | url }}"></script>
 </body>
 </html>

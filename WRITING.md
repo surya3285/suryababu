@@ -1,58 +1,42 @@
-# How to publish a post
+# Writing and publishing
 
-You write plain text. A script turns it into the pages the site needs.
+All posts are Markdown files in `src/posts/`. Everything else (header, footer, lists, sitemap, search tags) is generated.
 
-## 1. Start a new post
+## New post
 ```
-npm run new -- "My title" Life
+npm run new -- "My title" Life      # Thoughts, Life or Stories
 ```
-Tags: `Thoughts`, `Life` or `Stories`. This creates `content/my-title.md` as a **draft**.
-
-## 2. Write it
-Open the file. The top block (between the `---` lines) is the post's details:
+This creates `src/posts/my-title.md` as a draft. Write it, then delete the `draft: true` line.
 
 ```
 ---
 title: My title
 date: 2026-12-20
 tag: Life
-draft: true
-excerpt: Optional. One line shown in the lists.
+excerpt: Optional one-line summary for the lists.   # leave out to use the first paragraph
 ---
 
 First paragraph. Leave a blank line between paragraphs.
 ```
 
-When it's ready, **delete the `draft: true` line**. If you leave out `excerpt`, the first paragraph is used.
-
-## 3. Build
+## Preview
 ```
-npm run build
+npm start
 ```
-This creates `posts/my-title.html` and updates `data/posts.json` (read time included). Never edit those two by hand; they are overwritten.
+Open http://localhost:8080/suryababu/ . Drafts show here, so you can read them before publishing. The page reloads when you save.
 
-## 4. Publish
+## Publish
 ```
 git add .
 git commit -m "New post: My title"
 git push
 ```
-The site updates in a minute or two.
+GitHub builds and publishes the site (a minute or two). Drafts are never published.
 
-## What you can use in a post
-| You type | You get |
-|---|---|
-| a blank line | new paragraph |
-| `## Heading` / `### Smaller heading` | headings |
-| `> a quote` | quote |
-| `*italic*` / `**bold**` | italic / bold |
-| `[text](https://...)` | link |
-| `---` on its own line | divider (shows a small ✦ on stories) |
-| `- item` per line | bullet list |
-| `![description](images/pic.jpg)` | image |
+## Markdown you can use
+`## Heading`, `> quote`, `*italic*`, `**bold**`, `[text](url)`, `- list`, `![alt](/images/pic.jpg)`, and `---` on its own line for a divider.
 
 ## Good to know
-- Posts you haven't finished stay out of the site while they have `draft: true`.
-- Delete a `.md` file and run the build to take that post down.
-- A post's address comes from the file name (`my-title.md` is `post.html?slug=my-title`). Changing it later breaks old links.
-- The four sample posts in `content/` are placeholders. Delete them before you go live.
+- Don't change a post's file name after publishing: the file name is its web address (`my-title.md` becomes `/writing/my-title/`).
+- Site name, address and social links are in `src/_data/site.json`. Header links are in the same file.
+- With a custom domain: set `url` in `site.json` and change `PATH_PREFIX` to `/` (in `.github/workflows/pages.yml`, add `env: PATH_PREFIX: /` to the build step).

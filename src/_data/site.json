@@ -1,0 +1,19 @@
+{
+  "name": "Suryababu",
+  "author": "Suryababu",
+  "url": "https://surya3285.github.io/suryababu",
+  "description": "A personal blog by Suryababu: thoughts, everyday life and short, calm love stories.",
+  "year": 2026,
+  "ogImage": "",
+  "sameAs": [
+    "https://github.com/surya3285",
+    "https://www.linkedin.com/in/suryababu-m"
+  ],
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Writings", "url": "/writings/" },
+    { "label": "Stories", "url": "/stories/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Contact", "url": "/contact/" }
+  ]
+}

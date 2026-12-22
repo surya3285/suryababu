@@ -1,0 +1,5 @@
+<li class="entry" data-tag="{{ p.data.tag }}">
+  <div class="meta"><time datetime="{{ p.date | iso }}">{{ p.date | dmy }}</time><span class="tag">{{ p.data.tag }}</span><span>{{ p | readTime }} min read</span></div>
+  <h3><a href="{{ p.url | url }}">{{ p.data.title }}</a></h3>
+  <p>{{ p | excerpt }}</p>
+</li>

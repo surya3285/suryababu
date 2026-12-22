@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: "Stories | Suryababu"
+description: "Short, calm love stories by Suryababu."
+permalink: /stories/
+bodyClass: is-story
+---
+<section class="post-hero">
+  <div class="wrap">
+    <h1>Stories</h1>
+    <p class="lede">Short, calm love stories. Best read slowly, with a cup of tea.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {%- if collections.stories | length %}
+    <ul class="entries">
+      {%- for p in collections.stories %}
+      {% include "entry.njk" %}
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="status">No stories yet. They're coming soon.</p>
+    {%- endif %}
+  </div>
+</section>

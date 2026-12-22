@@ -1,0 +1,91 @@
+---
+layout: base.njk
+title: "Suryababu | Thoughts, days and quiet stories"
+permalink: /
+---
+<section class="hero">
+  <div class="wrap">
+    <h1>Hi, I'm Suryababu. Meet me, myself and I</h1>
+    <p class="lede">Technophile, autodidact, solivagant, and introspective.</p>
+    <a class="btn" href="{{ '/writings/' | url }}">Read the latest</a>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="lily"><path d="M0 0 L50 -7 A56 16 0 1 0 50 7 Z"/></g>
+          </defs>
+          <path class="sea-back" d="M0 150 Q150 130 300 150 T600 150 T900 150 T1200 150 V300 H0Z"/>
+          <path class="sea-mid"  d="M0 190 Q200 170 400 190 T800 190 T1200 190 V300 H0Z"/>
+          <g class="reed">
+            <path d="M70 300 C70 220 58 170 44 120"/>
+            <path d="M96 300 C94 230 100 180 112 140"/>
+            <path d="M120 300 C122 250 134 215 150 190"/>
+          </g>
+          <ellipse class="reed-top" cx="44" cy="112" rx="5" ry="16" transform="rotate(-12 44 112)"/>
+          <ellipse class="reed-top" cx="113" cy="132" rx="5" ry="15" transform="rotate(10 113 132)"/>
+          <g class="reed">
+            <path d="M1130 300 C1130 225 1142 175 1156 125"/>
+            <path d="M1104 300 C1106 240 1098 195 1086 158"/>
+          </g>
+          <ellipse class="reed-top" cx="1156" cy="117" rx="5" ry="16" transform="rotate(12 1156 117)"/>
+          <ellipse class="ripple"    cx="360" cy="222" rx="90" ry="14"/>
+          <ellipse class="ripple r2" cx="360" cy="222" rx="90" ry="14"/>
+          <g class="bob b2"><use href="#lily" class="pad-lite" transform="translate(190 236) scale(1.1)"/></g>
+          <g class="bob b3"><use href="#lily" class="pad" transform="translate(560 252) scale(1.3)"/></g>
+          <g class="bob"><use href="#lily" class="pad" transform="translate(920 244) scale(1.15)"/></g>
+          <g class="bob b2"><use href="#lily" class="pad-lite" transform="translate(1030 262)"/></g>
+          <g class="bob">
+            <use href="#lily" class="pad" transform="translate(360 226) scale(1.2)"/>
+            <g transform="translate(350 220)">
+              <ellipse class="frog" cx="-16" cy="-2" rx="10" ry="5" transform="rotate(-20 -16 -2)"/>
+              <ellipse class="frog" cx="16" cy="-2" rx="10" ry="5" transform="rotate(20 16 -2)"/>
+              <ellipse class="frog" cx="0" cy="-12" rx="21" ry="14"/>
+              <ellipse class="frog" cx="0" cy="-26" rx="16" ry="11"/>
+              <circle class="frog" cx="-9" cy="-35" r="6"/>
+              <circle class="frog" cx="9" cy="-35" r="6"/>
+              <circle class="frog-eye" cx="-9" cy="-35" r="3.4"/>
+              <circle class="frog-eye" cx="9" cy="-35" r="3.4"/>
+              <circle class="frog-pupil" cx="-9" cy="-35" r="1.7"/>
+              <circle class="frog-pupil" cx="9" cy="-35" r="1.7"/>
+              <path class="frog-line" d="M-8 -24 Q0 -19 8 -24"/>
+            </g>
+          </g>
+          <g class="bob b3">
+            <use href="#lily" class="pad" transform="translate(760 238) scale(1.25)"/>
+            <g transform="translate(760 232)">
+              <path class="petal" d="M0 0 C-16 -18 -18 -38 -34 -52 C-12 -50 2 -26 0 0Z"/>
+              <path class="petal" d="M0 0 C16 -18 18 -38 34 -52 C12 -50 -2 -26 0 0Z"/>
+              <path class="petal-in" d="M0 0 C-12 -22 -12 -44 -18 -62 C-2 -52 4 -28 0 0Z"/>
+              <path class="petal-in" d="M0 0 C12 -22 12 -44 18 -62 C2 -52 -4 -28 0 0Z"/>
+              <path class="petal" d="M0 0 C-10 -22 -8 -48 0 -70 C8 -48 10 -22 0 0Z"/>
+            </g>
+          </g>
+          <path class="sea-front" d="M0 272 Q180 258 360 272 T720 272 T1080 272 T1440 272 V300 H0Z"/>
+        </svg>
+      </div>
+</section>
+
+<section class="section alt" id="latest">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Latest writing</h2>
+      <a href="{{ '/writings/' | url }}">See all writings</a>
+    </div>
+    <ul class="entries">
+      {%- for p in collections.latest | limit(3) %}
+      {% include "entry.njk" %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="about-teaser">
+      <h2>Hello, I'm Suryababu</h2>
+      <p>I write about what I'm thinking, how my days go and, every now and then, a short and gentle love story. Pull up a seat and stay as long as you like.</p>
+      <a href="{{ '/about/' | url }}">More about me</a>
+    </div>
+  </div>
+</section>

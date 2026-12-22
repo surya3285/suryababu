@@ -1,9 +1,14 @@
 {
   "name": "suryababu-blog",
+  "version": "1.0.0",
   "private": true,
-  "description": "Personal blog: write in content/*.md, run npm run build",
+  "description": "Personal blog: write Markdown in src/posts, run npm start to preview",
   "scripts": {
-    "build": "node scripts/build.js",
+    "start": "eleventy --serve",
+    "build": "eleventy",
     "new": "node scripts/new-post.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
   }
 }

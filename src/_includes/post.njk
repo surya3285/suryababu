@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+<section class="post-hero">
+  <div class="wrap">
+    <div class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | dmy }}</time><span class="tag">{{ tag }}</span><span>{{ page | readTime }} min read</span></div>
+    <h1>{{ title }}</h1>
+  </div>
+</section>
+
+<article class="post">
+  <div class="post-body">
+{{ content | safe }}
+  </div>
+  {%- set newer = collections.latest | getPreviousCollectionItem %}
+  {%- set older = collections.latest | getNextCollectionItem %}
+  <nav class="post-nav" aria-label="More writings">
+    {%- if newer %}<a class="prev" href="{{ newer.url | url }}"><span class="label">Newer</span><span class="title">{{ newer.data.title }}</span></a>{% else %}<span></span>{% endif %}
+    {%- if older %}<a class="next" href="{{ older.url | url }}"><span class="label">Older</span><span class="title">{{ older.data.title }}</span></a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>

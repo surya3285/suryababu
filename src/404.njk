@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: "Page not found | Suryababu"
+permalink: /404.html
+noindex: true
+---
+<section class="hero">
+      <div class="wrap">
+        <h1>This lily pad is empty.</h1>
+        <p class="lede">The page you're looking for isn't here. It may have moved, or the link may be mistyped.</p>
+        <div class="actions">
+          <a class="btn" href="{{ '/' | url }}">Back home</a>
+          <a href="{{ '/writings/' | url }}">Read the writings</a>
+        </div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs><g id="lily"><path d="M0 0 L50 -7 A56 16 0 1 0 50 7 Z"/></g></defs>
+          <path class="sea-back" d="M0 130 Q150 110 300 130 T600 130 T900 130 T1200 130 V260 H0Z"/>
+          <ellipse class="ripple" cx="500" cy="190" rx="90" ry="14"/>
+          <ellipse class="ripple r2" cx="500" cy="190" rx="90" ry="14"/>
+          <g class="bob"><use href="#lily" class="pad" transform="translate(500 194) scale(1.6)"/></g>
+          <ellipse class="frog" cx="760" cy="176" rx="34" ry="14"/>
+          <circle class="frog" cx="746" cy="164" r="9"/>
+          <circle class="frog" cx="774" cy="164" r="9"/>
+          <circle class="frog-eye" cx="746" cy="164" r="5"/>
+          <circle class="frog-eye" cx="774" cy="164" r="5"/>
+          <circle class="frog-pupil" cx="749" cy="164" r="2.4"/>
+          <circle class="frog-pupil" cx="777" cy="164" r="2.4"/>
+          <path class="sea-mid" d="M0 176 Q200 160 400 176 T800 176 T1200 176 V260 H0Z"/>
+          <path class="sea-front" d="M0 232 Q180 218 360 232 T720 232 T1080 232 T1440 232 V260 H0Z"/>
+        </svg>
+      </div>
+    </section>
