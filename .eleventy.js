@@ -40,6 +40,6 @@ module.exports = function (eleventyConfig) {
     dir: { input: 'src', output: '_site' },
     markdownTemplateEngine: false, // posts are plain Markdown, so {{ braces }} in your text are safe
     // GitHub Pages address ends in /suryababu/. With a custom domain, set PATH_PREFIX=/ 
-    pathPrefix: process.env.PATH_PREFIX || '/suryababu/',
+    pathPrefix: process.env.PATH_PREFIX || '/',
   };
 };
