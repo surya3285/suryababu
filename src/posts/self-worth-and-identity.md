@@ -8,7 +8,7 @@ So, I was watching a movie called “Crazy Rich Asians”, It was recommended by
 
 The scene goes like this(*spoiler alert*).
 
-Astrid, the male lead’s cousin finds out her husband is having an affair early in the movie. She loves her husband even though her family treats him as a commoner.
+Astrid, the male lead's cousin, discovers early in the movie that her husband is having an affair. Despite coming from a wealthy family that looks down on him for being a commoner, Astrid genuinely loves him and has always stood by him.
 
 Towards the end of the movie, Astrid decides to leave the house with her son. Her husband tries to explain that her actions also contributed to the breakdown of their marriage. And then Astrid responds:
 
